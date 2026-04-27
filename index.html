@@ -409,7 +409,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400;line-height:1.05
 <div class="hero-scroller" id="heroScroller">
   <section class="hero-sticky" id="heroSticky">
     <div class="hero">
-      <video autoplay muted loop playsinline id="heroVideo">
+      <video autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback id="heroVideo">
         <source src="assets/hero.mp4" type="video/mp4">
       </video>
       <div class="hero-content" id="heroContent">
@@ -747,6 +747,17 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400;line-height:1.05
 </a>
 
 <script>
+// Mobile autoplay: ensure video plays on first touch if browser blocks autoplay
+const v=document.getElementById('heroVideo');
+if(v){
+  v.muted=true;v.setAttribute('muted','');v.playsInline=true;
+  const tryPlay=()=>{ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); };
+  tryPlay();
+  document.addEventListener('touchstart',tryPlay,{once:true,passive:true});
+  document.addEventListener('click',tryPlay,{once:true});
+  v.addEventListener('loadedmetadata',tryPlay);
+}
+
 // NAV scroll state
 const nav=document.getElementById('nav');
 window.addEventListener('scroll',()=>{
